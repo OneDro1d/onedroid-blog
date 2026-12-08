@@ -5,44 +5,134 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/", "destination": "/blog", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-claude-code-alone-vs-tester",
+      "destination": "https://onedroid.ai/case-study-claude-code-alone-vs-tester",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-claude-code-alone-vs-tester.md",
+      "destination": "https://onedroid.ai/case-study-claude-code-alone-vs-tester.md",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-code-vs-user-guide",
+      "destination": "https://onedroid.ai/case-study-code-vs-user-guide",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-code-vs-user-guide.md",
+      "destination": "https://onedroid.ai/case-study-code-vs-user-guide.md",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-finos-calm",
+      "destination": "https://onedroid.ai/case-study-finos-calm",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-finos-calm.md",
+      "destination": "https://onedroid.ai/case-study-finos-calm.md",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-modernization-three-setups",
+      "destination": "https://onedroid.ai/case-study-modernization-three-setups",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-modernization-three-setups.md",
+      "destination": "https://onedroid.ai/case-study-modernization-three-setups.md",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-otrs-znuny",
+      "destination": "https://onedroid.ai/case-study-otrs-znuny",
+      "permanent": false
+    },
+    {
+      "source": "/blog/case-study-otrs-znuny.md",
+      "destination": "https://onedroid.ai/case-study-otrs-znuny.md",
+      "permanent": false
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
       ]
     },
     {
       "source": "/blog/(.*).md",
       "headers": [
-        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
-        { "key": "Vary", "value": "User-Agent, Accept" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Accept"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     },
     {
       "source": "/blog/feed.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/atom+xml; charset=utf-8" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
+        {
+          "key": "Content-Type",
+          "value": "application/atom+xml; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     },
     {
       "source": "/blog/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
       ]
     },
     {
       "source": "/blog/llms.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     }
   ]
