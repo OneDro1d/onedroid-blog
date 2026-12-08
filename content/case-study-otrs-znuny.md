@@ -3,6 +3,7 @@ title: "Before you move to a new release: what one test found in OTRS and Znuny"
 description: A case study for product owners and leaders. One sealed set of checks ran against OTRS Community Edition 6.0.30 and its fork Znuny 7.3.7 and found six changes that other systems rely on, including a fault in the old release that a plain comparison would have called a regression. What it cost, what it caught, and what it does not prove.
 date: 2026-10-07
 author: OneDroid
+draft: true
 tags: case study, OneDroid Argus, upgrades, testing
 ---
 

@@ -3,6 +3,7 @@ title: "50,000 lines overnight: how do you know what it did? Hold the code to wh
 description: A case study for product owners and leaders. A decades-old Fortran library held to its own user guide with 100 checks, sealed before the run and kept from whoever builds. 91 held, 9 failed, every check shown able to fail, and the test boundary published. The method that answers "how do I validate what an AI agent built?".
 date: 2026-10-21
 author: OneDroid
+draft: true
 tags: case study, testing, AI agents, verification, legacy code
 ---
 
