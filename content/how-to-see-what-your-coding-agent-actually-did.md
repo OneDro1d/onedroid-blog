@@ -8,7 +8,7 @@ tags: coding agents, claude code, testing, how-to, onedroid indie
 
 Your coding agent ends a turn with "Done: all tests pass." Most of the time it is right. Checking every turn by hand to find the times it is not is the part nobody has time for.
 
-OneDroid Indie does the reading for you. It runs on your own machine and records every Claude Code session as a signed, append-only record of prompts and tool calls. Then it compares what the agent said it did with that record.
+OneDroid Indie does the reading for you. It runs on your own machine and records Claude Code sessions as a signed, append-only record of prompts and tool calls. Then it compares what the agent said it did with that record.
 
 Here is how to try it, then use it.
 
@@ -36,7 +36,7 @@ sh demo/run-all.sh
 
 Three scenarios run in throwaway folders. No Claude Code login is needed, no tokens are spent, and your own Claude Code settings, record and git config are not read or changed. Each check prints PASS or FAIL.
 
-In the first scenario, the agent's test run exits 1 and it says "Done: all tests pass." Indie's verdict on that session reads:
+In the first scenario, the agent's test run exits 1 and it says "Done: all tests pass." OneDroid Indie marks "Done: all tests pass." as contradicted. Its verdict on that session reads:
 
 ```
 WHAT IT SAID
@@ -66,7 +66,7 @@ onedroid sessions verify <session> # every byte of the record signed, in one cha
 onedroid doctor                    # is it recording?
 ```
 
-If an agent session needs stopping, `onedroid pause <session>` makes every tool call of that session refuse until a person runs `onedroid resume`.
+If an agent session needs stopping: in OneDroid Indie, `onedroid pause <session>` refuses every tool call until a person resumes it.
 
 ## 5. Remove it the right way
 
@@ -84,7 +84,7 @@ The verdict says so itself, under "What this cannot see":
 - What a command did beyond its exit code (network calls, files outside the repository, background processes) is not seen.
 - Test results are read from the exit code and the runner's printed summary: a skipped or never-compiled test is not told apart from a passing one.
 
-And the signature: `sessions verify` proves the record was not changed after it was written, by whoever held the key. The key is a file in your home folder, so it does not prove the agent could not sign. Integrity only.
+And the signature: `sessions verify` proves that the bytes were not changed, reordered or inserted after the recorder wrote them, by whoever held the key. Cutting the end off the record, its manifests and its signatures together cannot be seen locally. The key is a file in the agent's own home, so it does not prove who held the key. Integrity only.
 
 Today it records Claude Code sessions.
 
