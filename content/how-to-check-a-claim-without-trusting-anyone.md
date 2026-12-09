@@ -10,8 +10,6 @@ An AI agent tells you what it did. You can take its word, re-do the work yoursel
 
 An agent, or a person, sends one claim and the evidence behind it. The OneDroid claim witness runs a fixed method and answers with a signed record: SUPPORTED, NOT_SUPPORTED or CANNOT_WITNESS.
 
-Records are sealed in batches.
-
 Public records can be read on the Evidence site.
 
 ## 1. Read a public record
