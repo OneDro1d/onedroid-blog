@@ -40,7 +40,7 @@ RESULT: PASS
 
 ## 3. Check your own claims
 
-1. Sign in at [evidence.onedroid.ai](https://evidence.onedroid.ai/sign-in) and make an API key on the API keys page. It is shown once, starts with `odk_`, and goes in an `Authorization: Bearer` header, never in an address.
+1. Sign in at [evidence.onedroid.ai](https://evidence.onedroid.ai/sign-in) and make an API key on the API keys page. It starts with `odk_` and goes in an `Authorization: Bearer` header. Keep it out of addresses and copy it somewhere safe when you make it.
 2. Connect your agent: the MCP server at `https://evidence.onedroid.ai/mcp` with the key, or the REST API under `https://evidence.onedroid.ai/api/witness/`. Reading and searching public records needs no key.
 3. Send one claim with its evidence. There are twelve methods, from checking that a page is live or that a quote is in its source, to reading a test log, to having one to five language models judge whether your evidence supports the claim. The list, with each method's inputs and limits: `GET https://evidence.onedroid.ai/api/witness/methods`.
 
