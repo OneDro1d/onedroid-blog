@@ -10,7 +10,7 @@ An AI agent tells you what it did. You can take its word, re-do the work yoursel
 
 An agent, or a person, sends one claim and the evidence behind it. The OneDroid claim witness runs a fixed method and answers with a signed record: SUPPORTED, NOT_SUPPORTED or CANNOT_WITNESS.
 
-Records are sealed in batches anchored on a public chain.
+Records are sealed in batches.
 
 Public records can be read on the Evidence site.
 
@@ -52,11 +52,14 @@ Checks spend credits (1 credit is US$0.001). The price list is public at `https:
 
 ## 4. Or let your coding agent send its claims
 
-If you use [OneDroid Indie](/blog/how-to-see-what-your-coding-agent-actually-did) with Claude Code, it can send each claim of a turn, with the files and outputs it cites, to the claim witness, with your key, credits and consent, and show the witness's answer beside its own mark. It is off by default.
+If you use [OneDroid Indie](/blog/how-to-see-what-your-coding-agent-actually-did) with Claude Code, OneDroid Indie has an optional claim witness check. When you turn it on, OneDroid Indie sends each claim of a turn's claims block to the witness, with the files and command outputs the claim cites.
+
+The check needs your key and your consent.
 
 ## What a record does not prove
 
 - The witness is OneDroid's own service. A record shows what was checked, against which evidence and how. It is not an outside party's opinion.
+- A check run on your own model key is sealed on OneDroid's own chain only, never on a public chain.
 - A method checks what it is built to check. "Live" means a 2xx answer with visible text from the witness's network at that time, nothing more. Each record says its own limit under "What this does not prove".
 - A judged check is a language model's reading of your evidence, not proof. You choose how many models are asked and how many must agree.
 - CANNOT_WITNESS means the witness could not decide. It is not a finding against the claim.
