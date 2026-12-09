@@ -44,7 +44,7 @@ RESULT: PASS
 
 ## 3. Check your own claims
 
-1. Sign in at [evidence.onedroid.ai](https://evidence.onedroid.ai/sign-in) and make an API key on the API keys page. It starts with `odk_` and goes in an `Authorization: Bearer` header. Keep it out of addresses and copy it somewhere safe when you make it.
+1. Sign in at [evidence.onedroid.ai](https://evidence.onedroid.ai/sign-in) and make an API key on the API keys page. The [claim witness guide](https://onedroid.ai/evidence/docs/claim-witness) says: "It starts with odk_ and goes in an Authorization: Bearer header, never in an address." Copy it somewhere safe when you make it.
 2. Connect your agent: the MCP server at `https://evidence.onedroid.ai/mcp` with the key, or the REST API under `https://evidence.onedroid.ai/api/witness/`.
 3. Send one claim with its evidence. There are twelve methods, from checking that a page is live or that a quote is in its source, to reading a test log, to having one to five language models judge whether your evidence supports the claim. The list, with each method's inputs and limits: `GET https://evidence.onedroid.ai/api/witness/methods`.
 
@@ -52,9 +52,7 @@ Checks spend credits (1 credit is US$0.001). The price list is public at `https:
 
 ## 4. Or let your coding agent send its claims
 
-If you use [OneDroid Indie](/blog/how-to-see-what-your-coding-agent-actually-did) with Claude Code, OneDroid Indie has an optional claim witness check. When you turn it on, OneDroid Indie sends each claim of a turn's claims block to the witness, with the files and command outputs the claim cites.
-
-The check needs your key and your consent.
+If you use [OneDroid Indie](/blog/how-to-see-what-your-coding-agent-actually-did) with Claude Code, [its guide](https://docs.onedroid.ai/indie) describes an optional check you can turn on: "the optional claim witness check (B9), which sends each claim of the claims block, with the files and command outputs it cites, to the witness."
 
 ## What a record does not prove
 
