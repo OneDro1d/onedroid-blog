@@ -55,7 +55,7 @@ If you use [OneDroid Indie](/blog/how-to-see-what-your-coding-agent-actually-did
 
 ## What a record does not prove
 
-- The witness is OneDroid's own service. A record shows what was checked, against which evidence, by which method and when. It is not an outside party's opinion.
+- The witness is OneDroid's own service. A record shows what was checked, against which evidence and how. It is not an outside party's opinion.
 - A method checks what it is built to check. "Live" means a 2xx answer with visible text from the witness's network at that time, nothing more. Each record says its own limit under "What this does not prove".
 - A judged check is a language model's reading of your evidence, not proof. You choose how many models are asked and how many must agree.
 - CANNOT_WITNESS means the witness could not decide. It is not a finding against the claim.
