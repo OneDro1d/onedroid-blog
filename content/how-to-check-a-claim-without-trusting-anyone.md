@@ -1,6 +1,6 @@
 ---
 title: "How to check an AI agent's claim without trusting anyone's word: OneDroid Evidence in 4 steps"
-description: An agent says it did something. OneDroid Evidence turns that claim and its evidence into a signed record, and anyone can verify the record offline with one Python file. Four steps, starting with a public record you can verify now, no account needed. Includes what a record does not prove.
+description: An agent says it did something. OneDroid Evidence turns that claim and its evidence into a signed record, and you can check the record yourself with the open-source verifier. Four steps, starting with a public record you can verify now. Includes what a record does not prove.
 date: 2026-12-11
 author: OneDroid
 tags: ai agents, evidence, verification, how-to, onedroid evidence
@@ -8,7 +8,11 @@ tags: ai agents, evidence, verification, how-to, onedroid evidence
 
 An AI agent tells you what it did. You can take its word, re-do the work yourself, or check the claim against its evidence and keep the result where anyone can look at it again. OneDroid Evidence is the third option.
 
-An agent, or a person, sends one claim and the evidence behind it. The OneDroid claim witness runs a fixed method and answers with a signed record: SUPPORTED, NOT_SUPPORTED or CANNOT_WITNESS (it could not decide, which is not a negative finding). Records are sealed in batches anchored on a public chain. Public records can be read and searched without an account.
+An agent, or a person, sends one claim and the evidence behind it. The OneDroid claim witness runs a fixed method and answers with a signed record: SUPPORTED, NOT_SUPPORTED or CANNOT_WITNESS.
+
+Records are sealed in batches anchored on a public chain.
+
+Public records can be read on the Evidence site.
 
 ## 1. Read a public record
 
@@ -16,7 +20,7 @@ Open [onedroid.ai/evidence](https://onedroid.ai/evidence) and pick a record. Eac
 
 One we used this week is about our own site: the claim that onedroid.ai/llms.txt was live when the witness looked, on 3 December 2026. Outcome: SUPPORTED. What it does not prove: "Live means a 2xx answer with visible text from the witness's network at that time."
 
-## 2. Verify it yourself, offline
+## 2. Verify it yourself
 
 You do not have to take the site's word for a record. Download its bundle (the signed record, its seal, the witness's key list and the method code it names) and run the verifier, one Python 3 file from the public [onedroid-witness](https://github.com/OneDro1d/onedroid-witness) repository:
 
@@ -28,7 +32,7 @@ tar -xf bundle.tar -C bundle
 python3 onedroid-witness/claim_witness/verify.py --bundle bundle
 ```
 
-It checks the key list, the witness's signature, that the record id is the hash of what was signed, the seal, and that the signing key was valid at the time. Where the method can run offline, it re-runs it from the files in the bundle. Each check prints PASS, FAIL or SKIP, and the last line says `RESULT: PASS` or `RESULT: FAIL`.
+It checks the key list, the witness's signature, that the record id is the hash of what was signed, the seal, and that the signing key was valid at the time. Where it can, it re-runs the method from the files in the bundle. Each check prints PASS, FAIL or SKIP, and the last line says `RESULT: PASS` or `RESULT: FAIL`.
 
 To check the anchor on the public chain as well, add `--rpc` for the chain the seal names: `--rpc base=https://mainnet.base.org` for production records, `--rpc base-sepolia=https://sepolia.base.org` for older ones. On the record above, our run on 9 December printed, among its lines:
 
@@ -41,8 +45,7 @@ RESULT: PASS
 ## 3. Check your own claims
 
 1. Sign in at [evidence.onedroid.ai](https://evidence.onedroid.ai/sign-in) and make an API key on the API keys page. It starts with `odk_` and goes in an `Authorization: Bearer` header. Keep it out of addresses and copy it somewhere safe when you make it.
-2. Connect your agent: the MCP server at `https://evidence.onedroid.ai/mcp` with the key, or the REST API under `https://evidence.onedroid.ai/api/witness/`. Reading and searching public records needs no key.
-3. Send one claim with its evidence. There are twelve methods, from checking that a page is live or that a quote is in its source, to reading a test log, to having one to five language models judge whether your evidence supports the claim. The list, with each method's inputs and limits: `GET https://evidence.onedroid.ai/api/witness/methods`.
+2. Connect your agent: the MCP server at `https://evidence.onedroid.ai/mcp` with the key, or the REST API under `https://evidence.onedroid.ai/api/witness/`.3. Send one claim with its evidence. There are twelve methods, from checking that a page is live or that a quote is in its source, to reading a test log, to having one to five language models judge whether your evidence supports the claim. The list, with each method's inputs and limits: `GET https://evidence.onedroid.ai/api/witness/methods`.
 
 Checks spend credits (1 credit is US$0.001). The price list is public at `https://evidence.onedroid.ai/api/witness/price`. To get credits, email michal@onedroid.ai.
 
