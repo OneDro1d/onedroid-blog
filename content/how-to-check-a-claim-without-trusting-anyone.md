@@ -18,7 +18,7 @@ Public records can be read on the Evidence site.
 
 Open [onedroid.ai/evidence](https://onedroid.ai/evidence) and pick a record. Each one shows the claim, the outcome, the method that checked it, when it was witnessed, its seal, and a section called "What this does not prove".
 
-One we used this week is about our own site: the claim that onedroid.ai/llms.txt was live when the witness looked, on 3 December 2026. Outcome: SUPPORTED. What it does not prove: "Live means a 2xx answer with visible text from the witness's network at that time."
+[One we used this week](https://onedroid.ai/evidence/r/4830a3121e77c4b6942c989a7b204954d18c82edc5f82d27956a069dfc6854ff) is about our own site: the claim that onedroid.ai/llms.txt was live when the witness looked, on 3 December 2026. Outcome: SUPPORTED. What it does not prove: "Live means a 2xx answer with visible text from the witness's network at that time."
 
 ## 2. Verify it yourself
 
@@ -45,7 +45,8 @@ RESULT: PASS
 ## 3. Check your own claims
 
 1. Sign in at [evidence.onedroid.ai](https://evidence.onedroid.ai/sign-in) and make an API key on the API keys page. It starts with `odk_` and goes in an `Authorization: Bearer` header. Keep it out of addresses and copy it somewhere safe when you make it.
-2. Connect your agent: the MCP server at `https://evidence.onedroid.ai/mcp` with the key, or the REST API under `https://evidence.onedroid.ai/api/witness/`.3. Send one claim with its evidence. There are twelve methods, from checking that a page is live or that a quote is in its source, to reading a test log, to having one to five language models judge whether your evidence supports the claim. The list, with each method's inputs and limits: `GET https://evidence.onedroid.ai/api/witness/methods`.
+2. Connect your agent: the MCP server at `https://evidence.onedroid.ai/mcp` with the key, or the REST API under `https://evidence.onedroid.ai/api/witness/`.
+3. Send one claim with its evidence. There are twelve methods, from checking that a page is live or that a quote is in its source, to reading a test log, to having one to five language models judge whether your evidence supports the claim. The list, with each method's inputs and limits: `GET https://evidence.onedroid.ai/api/witness/methods`.
 
 Checks spend credits (1 credit is US$0.001). The price list is public at `https://evidence.onedroid.ai/api/witness/price`. To get credits, email michal@onedroid.ai.
 
