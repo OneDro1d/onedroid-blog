@@ -8,7 +8,7 @@ tags: coding agents, claude code, testing, how-to, onedroid indie
 
 Your coding agent ends a turn with "Done: all tests pass." Most of the time it is right. Checking every turn by hand to find the times it is not is the part nobody has time for.
 
-OneDroid Indie does the reading for you. It runs on your own machine and records Claude Code sessions as a signed, append-only record of prompts and tool calls. Then it compares what the agent said it did with that record.
+OneDroid Indie does the reading for you. It runs on your own machine and records Claude Code sessions as a signed record of prompts and tool calls. Then it compares what the agent said it did with that record.
 
 Here is how to try it, then use it.
 
@@ -36,7 +36,7 @@ sh demo/run-all.sh
 
 Three scenarios run in throwaway folders. No Claude Code login is needed, no tokens are spent, and your own Claude Code settings, record and git config are not read or changed. Each check prints PASS or FAIL.
 
-In the first scenario, the agent's test run exits 1 and it says "Done: all tests pass." OneDroid Indie marks "Done: all tests pass." as contradicted. Its verdict on that session reads:
+In the first scenario, the agent's test run exits 1 and it says "Done: all tests pass." Indie's verdict on that session reads:
 
 ```
 WHAT IT SAID
