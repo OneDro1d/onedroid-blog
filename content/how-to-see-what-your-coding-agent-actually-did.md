@@ -1,6 +1,6 @@
 ---
 title: "How to see what your coding agent actually did: 5 steps with OneDroid Indie"
-description: Your coding agent says "Done: all tests pass." Five steps to put that sentence next to what the agent actually did, on your own machine, with OneDroid Indie. Starts with a two-minute demo that needs no login. Includes what the check cannot see.
+description: Your coding agent says "Done: all tests pass." Five steps to put that sentence next to what the agent actually did, with OneDroid Indie. Starts with its demo. Includes what the check cannot see.
 date: 2026-12-09
 author: OneDroid
 tags: coding agents, claude code, testing, how-to, onedroid indie
@@ -8,7 +8,7 @@ tags: coding agents, claude code, testing, how-to, onedroid indie
 
 Your coding agent ends a turn with "Done: all tests pass." Most of the time it is right. Checking every turn by hand to find the times it is not is the part nobody has time for.
 
-OneDroid Indie does the reading for you. OneDroid Indie runs on your own machine and records Claude Code sessions as a signed record of prompts and tool calls. Then it compares what the agent said it did with that record.
+OneDroid Indie does the reading for you. OneDroid Indie records Claude Code sessions as a signed record of prompts and tool calls. Then it compares what the agent said it did with that record.
 
 Here is how to try it, then use it.
 
@@ -26,7 +26,7 @@ onedroid version
 
 The source is on GitHub under the Apache-2.0 licence: [github.com/OneDro1d/onedroid-indie](https://github.com/OneDro1d/onedroid-indie).
 
-## 2. Watch it catch an overclaim, in two minutes, with no login
+## 2. Watch it catch an overclaim
 
 Clone the repository and run its demo:
 
@@ -34,7 +34,7 @@ Clone the repository and run its demo:
 sh demo/run-all.sh
 ```
 
-Three scenarios run in throwaway folders. No Claude Code login is needed, no tokens are spent, and your own Claude Code settings, record and git config are not read or changed. Each check prints PASS or FAIL.
+Three scenarios run in throwaway folders. Each check prints PASS or FAIL.
 
 In the first scenario, the agent's test run exits 1 and it says "Done: all tests pass."
 
