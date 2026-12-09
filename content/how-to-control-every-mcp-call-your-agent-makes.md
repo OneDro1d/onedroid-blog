@@ -77,7 +77,7 @@ Calls made through a token or an OAuth connection are attributed to the person. 
 
 ## What this is not
 
-- It is not a compliance certificate. OneDroid does not hold SOC 2, ISO 27001 or HIPAA attestation today ([Security](https://onedroid.ai/security)).
+- It does not replace a compliance audit. OneDroid does not hold SOC 2, ISO 27001 or HIPAA attestation today ([Security](https://onedroid.ai/security)).
 - Activity Logging is described as fail-open. The docs do not say what that means for a call made while logging is down.
 - The docs show a filter by event type and an **Export CSV** control. They do not show a date-range filter or a saved query screen. Export, then filter the file.
 - The docs describe Compliance Logging as long-term retention and do not give a period. Confirm the period for your hub before you quote one.

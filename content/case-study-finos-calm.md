@@ -44,12 +44,12 @@ Number 2 matters too, because it is ours. A rule about what must not connect is 
 
 ## What it took
 
-One shared cluster, the demo's own published software and setup, seven checks, and one certified run. The demo generates made-up trade data when it starts, so no real trading data was involved.
+One shared cluster, the demo's own published software and setup, seven checks, and one sealed run. The demo generates made-up trade data when it starts, so no real trading data was involved.
 
 ## What it does not prove
 
 - One deployment, on a cluster that does not enforce network rules. Finding 2 may not appear elsewhere.
-- One certified run, plus an earlier certified run of the same checks the same day, which gave the same result. Two runs are not a stability measure.
+- One sealed run, plus an earlier sealed run of the same checks the same day, which gave the same result. Two runs are not a stability measure.
 - Demo data, regenerated at each start, not real data.
 - No capacity claim. Two practice runs outside the sealed set served up to 160 users at once without errors, and the limit was not reached.
 - No checks of screens or browsers, and no check of the demo's third service.
