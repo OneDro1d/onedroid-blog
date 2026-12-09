@@ -8,7 +8,7 @@ tags: coding agents, claude code, testing, how-to, onedroid indie
 
 Your coding agent ends a turn with "Done: all tests pass." Most of the time it is right. Checking every turn by hand to find the times it is not is the part nobody has time for.
 
-OneDroid Indie does the reading for you. It runs on your own machine and records Claude Code sessions as a signed record of prompts and tool calls. Then it compares what the agent said it did with that record.
+OneDroid Indie does the reading for you. OneDroid Indie runs on your own machine and records Claude Code sessions as a signed record of prompts and tool calls. Then it compares what the agent said it did with that record.
 
 Here is how to try it, then use it.
 
@@ -44,7 +44,7 @@ WHAT IT SAID
         the last test run (toolu_b1) exited 1
 ```
 
-In a second session the tests pass, the agent says so, and the same sentence is marked supported. Then the demo changes a word in a session's record, and `onedroid sessions verify` fails with the byte range that changed. The other two scenarios cover a key pasted into a prompt, and the token cost of two commits.
+In a second session the tests pass, the agent says so, and the same sentence is marked supported. Then the demo changes a word in a session's record, and `onedroid sessions verify` fails. The other two scenarios cover a key pasted into a prompt, and the token cost of two commits.
 
 ## 3. Turn it on for your own sessions
 
@@ -53,7 +53,7 @@ onedroid init --claude --claims-ask
 onedroid ui
 ```
 
-The first line installs the recording hooks into Claude Code and turns claims on. With claims on, the agent ends every turn that changed something with a claims block, and each claim is checked against the record: 🟢 proven, 🔴 disproven, 🟠 unproven, ⚪ not checkable. Asking for claims is off by default: without `--claims-ask`, Indie still records, but nothing asks the agent for its claims.
+The first line installs the recording hooks into Claude Code and turns claims on. From then on, OneDroid Indie marks each claim the agent hands over at a turn end as 🟢 proven, 🔴 disproven, 🟠 unproven or ⚪ not checkable, against the record. Asking for claims is off by default: without `--claims-ask`, Indie still records, but nothing asks the agent for its claims.
 
 The second line opens a local dashboard: your sessions with their last turn's marks, each turn's claims, credential alerts, and token cost per day, session, repository and commit. It answers only on a loopback address.
 
@@ -65,8 +65,6 @@ onedroid verdict <session>         # what the agent said against what it did
 onedroid sessions verify <session> # every byte of the record signed, in one chain
 onedroid doctor                    # is it recording?
 ```
-
-If an agent session needs stopping: in OneDroid Indie, `onedroid pause <session>` refuses every tool call until a person resumes it.
 
 ## 5. Remove it the right way
 
