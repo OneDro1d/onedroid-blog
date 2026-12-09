@@ -36,7 +36,9 @@ sh demo/run-all.sh
 
 Three scenarios run in throwaway folders. No Claude Code login is needed, no tokens are spent, and your own Claude Code settings, record and git config are not read or changed. Each check prints PASS or FAIL.
 
-In the first scenario, the agent's test run exits 1 and it says "Done: all tests pass." Indie's verdict on that session reads:
+In the first scenario, the agent's test run exits 1 and it says "Done: all tests pass."
+
+Here is the verdict output for that session:
 
 ```
 WHAT IT SAID
