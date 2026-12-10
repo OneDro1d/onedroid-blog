@@ -69,7 +69,7 @@ What happens then, in the README's words: "At the end of every turn that changed
 
 The README: "You see one line per claim at the end of the turn: 🟢 proven, 🔴 disproven, 🟠 unproven, ⚪ not checkable".
 
-And: "A 🔴 or 🟠 claim goes back to the agent before you see the turn end".
+And: "A 🔴 or 🟠 claim goes back to the agent", "before you see the turn end".
 
 The same from the terminal:
 
