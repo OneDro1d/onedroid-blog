@@ -8,9 +8,9 @@ tags: ai agents, claude code, verification, product tour, onedroid indie
 
 ## Why this matters
 
-The [Stack Overflow 2025 Developer Survey](https://survey.stackoverflow.co/2025/ai) says: "More developers actively distrust the accuracy of AI tools (46%) than trust it (33%), and only a fraction (3%) report "highly trusting" the output."
+Stack Overflow's [write-up of its 2025 Developer Survey](https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/) says "trust in the accuracy of AI has fallen from 40% in previous years to just 29% this year".
 
-The same page names the biggest frustration: "AI solutions that are almost right, but not quite".
+The same write-up names the biggest frustration: "The number-one frustration, cited by 45% of respondents, is dealing with "AI solutions that are almost right, but not quite"".
 
 When a coding agent works on its own for an hour, its last message is a claim. Checking every turn by hand costs back the time the agent saved. What helps is a record of what the agent did, and its claims checked against that record.
 
