@@ -93,9 +93,7 @@ The witness answers SUPPORTED, NOT_SUPPORTED or CANNOT_WITNESS. How to check one
 
 ## What it does not do
 
-- Without `--claims-ask`, claims are not asked for.
-- A pass list is a smoke test, not a certificate.
-- The witness is OneDroid's own service.
+- Claims are not asked for unless you turn it on: `--claims-ask` at init, or `onedroid claims ask on`.
 
 ## Where to go next
 
