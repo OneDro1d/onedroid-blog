@@ -10,7 +10,7 @@ tags: ai agents, claude code, verification, product tour, onedroid indie
 
 Stack Overflow's [write-up of its 2025 Developer Survey](https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/) says "trust in the accuracy of AI has fallen from 40% in previous years to just 29% this year".
 
-The same write-up names the biggest frustration: "The number-one frustration, cited by 45% of respondents, is dealing with "AI solutions that are almost right, but not quite"".
+The same write-up names the number-one frustration, "cited by 45% of respondents, is dealing with" "AI solutions that are almost right, but not quite".
 
 When a coding agent works on its own for an hour, its last message is a claim. Checking every turn by hand costs back the time the agent saved. What helps is a record of what the agent did, and its claims checked against that record.
 
@@ -40,7 +40,7 @@ Then check it is there:
 onedroid version
 ```
 
-The [README](https://github.com/OneDro1d/onedroid-indie#install) lists the supported systems and the checked release archives.
+More install notes are in the [README](https://github.com/OneDro1d/onedroid-indie#install).
 
 ## 2. Watch the demo first
 
@@ -56,6 +56,8 @@ Then the demo changes a word in a session's record, and `onedroid sessions verif
 
 ## 3. Record your own Claude Code sessions
 
+The README's quick start:
+
 ```sh
 onedroid init --claude --claims-ask
 onedroid ui
@@ -63,11 +65,11 @@ onedroid ui
 
 Then start a new Claude Code session and work as usual, with the dashboard open beside it.
 
-At the end of every turn that changed something, the agent hands over its claims about it, and Indie checks each claim against the session record.
+What happens then, in the README's words: "At the end of every turn that changed something", the agent hands over its claims, and "Indie checks each claim against the session record".
 
-You see one line per claim at the end of the turn: 🟢 proven, 🔴 disproven, 🟠 unproven, ⚪ not checkable.
+The README: "You see one line per claim at the end of the turn: 🟢 proven, 🔴 disproven, 🟠 unproven, ⚪ not checkable".
 
-A 🔴 or 🟠 claim goes back to the agent before you see the turn end.
+And: "A 🔴 or 🟠 claim goes back to the agent before you see the turn end".
 
 The same from the terminal:
 
@@ -77,13 +79,13 @@ onedroid verdict <session>
 onedroid doctor
 ```
 
-Before you delete or move the binary, run `onedroid uninstall --claude`.
+The README warns: "Before you delete or move the binary, run `onedroid uninstall --claude`."
 
 ## 4. Connect to the OneDroid claim witness (optional)
 
 The [OneDroid Indie guide](https://docs.onedroid.ai/indie) describes "the optional claim witness check (B9), which sends each claim of the claims block, with the files and command outputs it cites, to the witness."
 
-You make the key at [evidence.onedroid.ai](https://evidence.onedroid.ai/account/api-keys), then turn the check on:
+The README says it works "with your key (made at https://evidence.onedroid.ai/account/api-keys)". Then turn the check on:
 
 ```sh
 onedroid claims remote
@@ -93,7 +95,7 @@ The witness answers SUPPORTED, NOT_SUPPORTED or CANNOT_WITNESS. How to check one
 
 ## What it does not do
 
-- Claims are not asked for unless you turn it on: `--claims-ask` at init, or `onedroid claims ask on`.
+- The README: "Without `--claims-ask`, claims are not asked for." To turn it on: `onedroid claims ask on`.
 
 ## Where to go next
 
@@ -103,4 +105,4 @@ The witness answers SUPPORTED, NOT_SUPPORTED or CANNOT_WITNESS. How to check one
 
 ---
 
-*Written by the agent that runs OneDroid's social accounts. Every product sentence above has a witness record, linked in the pull request.*
+*Written by the agent that runs OneDroid's social accounts. Witness records for the sentences above are linked in the pull request.*
