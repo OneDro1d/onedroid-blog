@@ -14,13 +14,13 @@ Public records can be read on the Evidence site.
 
 ## 1. Read a public record
 
-Open [onedroid.ai/evidence](https://onedroid.ai/evidence) and pick a record. Each one shows the claim, the outcome, the method that checked it, when it was witnessed, its seal, and a section called "What this does not prove".
+Open [onedroid.ai/evidence](https://onedroid.ai/evidence) and pick a record. Each one shows the method that checked it and when it was witnessed.
 
 [One we used this week](https://onedroid.ai/evidence/r/4830a3121e77c4b6942c989a7b204954d18c82edc5f82d27956a069dfc6854ff) is about our own site: the claim that onedroid.ai/llms.txt was live when the witness looked, on 3 December 2026. Outcome: SUPPORTED. What it does not prove: "Live means a 2xx answer with visible text from the witness's network at that time."
 
 ## 2. Verify it yourself
 
-You do not have to take the site's word for a record. Download its bundle (the signed record, its seal, the witness's key list and the method code it names) and run the verifier, one Python 3 file from the public [onedroid-witness](https://github.com/OneDro1d/onedroid-witness) repository:
+You do not have to take the site's word for a record. Download its bundle and run the verifier from the public [onedroid-witness](https://github.com/OneDro1d/onedroid-witness) repository:
 
 ```sh
 curl -o bundle.tar https://evidence.onedroid.ai/api/witness/records/RECORD_ID/bundle
@@ -30,9 +30,9 @@ tar -xf bundle.tar -C bundle
 python3 onedroid-witness/claim_witness/verify.py --bundle bundle
 ```
 
-It checks the key list, the witness's signature, that the record id is the hash of what was signed, the seal, and that the signing key was valid at the time. Where it can, it re-runs the method from the files in the bundle. Each check prints PASS, FAIL or SKIP, and the last line says `RESULT: PASS` or `RESULT: FAIL`.
+It checks the key list. Each check prints PASS, FAIL or SKIP, and the last line says `RESULT: PASS` or `RESULT: FAIL`.
 
-To check the anchor on the public chain as well, add `--rpc` for the chain the seal names: `--rpc base=https://mainnet.base.org` for production records, `--rpc base-sepolia=https://sepolia.base.org` for older ones. On the record above, our run on 9 December printed, among its lines:
+[The verifying steps](https://onedroid.ai/evidence/verify) say: "To check the anchor transaction on the public chain as well, add --rpc for the chain the seal's anchor names: production anchors on Base mainnet, so --rpc base=https://mainnet.base.org". On the record above, our run on 9 December printed, among its lines:
 
 ```
 PASS seal-chain: base-sepolia tx 0xa463bcfa… in block 67057812 … the sender is a listed sealer
@@ -44,9 +44,9 @@ RESULT: PASS
 
 1. Sign in at [evidence.onedroid.ai](https://evidence.onedroid.ai/sign-in) and make an API key on the API keys page. The [claim witness guide](https://onedroid.ai/evidence/docs/claim-witness) says: "It starts with odk_ and goes in an Authorization: Bearer header, never in an address." Copy it somewhere safe when you make it.
 2. Connect your agent: the MCP server at `https://evidence.onedroid.ai/mcp` with the key, or the REST API under `https://evidence.onedroid.ai/api/witness/`.
-3. Send one claim with its evidence. There are twelve methods, from checking that a page is live or that a quote is in its source, to reading a test log, to having one to five language models judge whether your evidence supports the claim. The list, with each method's inputs and limits: `GET https://evidence.onedroid.ai/api/witness/methods`.
+3. Send one claim with its evidence. There are twelve methods, from checking that a page is live or that a quote is in its source, to reading a test log, to having language models judge whether your evidence supports the claim. The list, with each method's inputs and limits: `GET https://evidence.onedroid.ai/api/witness/methods`.
 
-Checks spend credits (1 credit is US$0.001). The price list is public at `https://evidence.onedroid.ai/api/witness/price`. To get credits, email michal@onedroid.ai.
+1 credit is US$0.001. The price list is public at `https://evidence.onedroid.ai/api/witness/price`. To get credits, email michal@onedroid.ai.
 
 ## 4. Or let your coding agent send its claims
 
@@ -55,7 +55,7 @@ If you use [OneDroid Indie](/blog/how-to-see-what-your-coding-agent-actually-did
 ## What a record does not prove
 
 - The witness is OneDroid's own service. A record shows what was checked, against which evidence and how. It is not an outside party's opinion.
-- A check run on your own model key is sealed on OneDroid's own chain only, never on a public chain.
+- [The verifier's code](https://github.com/OneDro1d/onedroid-witness/blob/main/claim_witness/verify.py) says: "a check paid with the user's own model key is not anchored on a public chain".
 - A method checks what it is built to check. "Live" means a 2xx answer with visible text from the witness's network at that time, nothing more. Each record says its own limit under "What this does not prove".
 - A judged check is a language model's reading of your evidence, not proof. You choose how many models are asked and how many must agree.
 - CANNOT_WITNESS means the witness could not decide. It is not a finding against the claim.
