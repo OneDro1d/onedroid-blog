@@ -75,10 +75,10 @@ curl -fsSLo bundle.tar https://evidence.onedroid.ai/api/witness/records/<record 
 mkdir bundle
 tar -xf bundle.tar -C bundle
 git clone https://github.com/OneDro1d/onedroid-witness
-python3 onedroid-witness/claim_witness/verify.py --bundle bundle --rpc base=https://mainnet.base.org
+python3 onedroid-witness/claim_witness/verify.py --bundle bundle
 ```
 
-The `--rpc` part reads the anchor on Base, a public chain, so that check needs a network connection.
+Downloading the files needs a network connection. The check itself runs on your own computer. To also read the seal's anchor on Base, a public chain, add `--rpc base=https://mainnet.base.org`: that extra step needs a network connection.
 
 RUN-RESULT: our run's output, `RESULT: PASS`.
 
