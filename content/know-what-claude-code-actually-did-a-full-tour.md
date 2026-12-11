@@ -16,9 +16,7 @@ When a coding agent works on its own for an hour, its last message is a claim. C
 
 ## What OneDroid Indie is
 
-OneDroid Indie records Claude Code sessions as a signed record of prompts and tool calls.
-
-OneDroid Indie's source code is published under the Apache-2.0 licence.
+From the README: "OneDroid Indie is the free, open-source (Apache-2.0) edition of OneDroid", and it "records every Claude Code session on your machine in a signed, append-only record".
 
 ## 1. Install it
 
@@ -63,9 +61,9 @@ onedroid init --claude --claims-ask
 onedroid ui
 ```
 
-Then start a new Claude Code session and work as usual, with the dashboard open beside it.
+Then start a new Claude Code session. The README: "That is the whole day-to-day loop: you work in Claude Code, and keep the dashboard open beside it."
 
-What happens then, in the README's words: "At the end of every turn that changed something", the agent hands over its claims, and "Indie checks each claim against the session record".
+With `--claims-ask` on, in the README's words: "At the end of every turn that changed something", "the agent hands over its claims about it", and "Indie checks each claim against the session record".
 
 The README: "You see one line per claim at the end of the turn: 🟢 proven, 🔴 disproven, 🟠 unproven, ⚪ not checkable".
 
@@ -85,17 +83,17 @@ The README warns: "Before you delete or move the binary, run `onedroid uninstall
 
 The [OneDroid Indie guide](https://docs.onedroid.ai/indie) describes "the optional claim witness check (B9), which sends each claim of the claims block, with the files and command outputs it cites, to the witness."
 
-The README says it works "with your key (made at https://evidence.onedroid.ai/account/api-keys)". Then turn the check on:
+The README calls it "experimental, off by default; `onedroid claims remote`", and says it works "with your key (made at https://evidence.onedroid.ai/account/api-keys)". To turn it on:
 
 ```sh
 onedroid claims remote
 ```
 
-The witness answers SUPPORTED, NOT_SUPPORTED or CANNOT_WITNESS. How to check one of its records yourself: [How to check an AI agent's claim without trusting anyone's word](/blog/how-to-check-a-claim-without-trusting-anyone).
+In the README's words, the witness "answers SUPPORTED, NOT_SUPPORTED or CANNOT_WITNESS". How to check one of its records yourself: [How to check an AI agent's claim without trusting anyone's word](/blog/how-to-check-a-claim-without-trusting-anyone).
 
 ## What it does not do
 
-- The README: "Without `--claims-ask`, claims are not asked for." To turn it on: `onedroid claims ask on`.
+- The README: "Without `--claims-ask`, claims are not asked for." To turn it on, the README says to "run `onedroid claims ask on`".
 
 ## Where to go next
 
