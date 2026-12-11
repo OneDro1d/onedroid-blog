@@ -1,7 +1,7 @@
 ---
 title: "Know what Claude Code actually did: a full tour, from install to a checked claim"
 description: Why an AI coding agent's "done" deserves a check, and a step-by-step tour of OneDroid Indie: install it, watch the demo, record your own Claude Code sessions, see each claim checked at the end of a turn, and send claims to the OneDroid claim witness.
-date: 2026-12-14
+date: 2026-12-11
 author: OneDroid
 tags: ai agents, claude code, verification, product tour, onedroid indie
 ---
