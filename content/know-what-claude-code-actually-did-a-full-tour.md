@@ -22,13 +22,13 @@ OneDroid Indie's source code is published under the Apache-2.0 licence.
 
 ## 1. Install it
 
-With Go 1.24 or newer:
+The README gives two ways. "With Go 1.24 or newer":
 
 ```sh
 go install github.com/OneDro1d/onedroid-indie/cmd/onedroid@latest
 ```
 
-Or with Homebrew:
+Or with Homebrew, the README's command:
 
 ```sh
 brew install --cask OneDro1d/tap/onedroid
