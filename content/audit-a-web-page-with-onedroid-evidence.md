@@ -54,7 +54,7 @@ onedroid audit <page> --max 5 --max-credits 150 --public --run <name> --print
 
 `--max-credits` is "A ceiling: if the estimate is over it, nothing is sent." The command prints what the check can cost before it starts.
 
-We ran it on 11 December 2026 on OneDroid Indie's own README, pinned at release v0.6.27, with two questions: "How do I install it?" and "What license is it under?". Before anything was sent, it printed: "Total: at least 65 credits, 70 if the page is observed fresh". It listed 35 claims and checked the 5 it ranked first. The run took about seven minutes.
+We ran it on 11 December 2026 on OneDroid Indie's own README, pinned at release v0.6.27, with two questions: "How do I install it?" and "What license is it under?". Before anything was sent, it printed: "Total: at least 65 credits, 70 if the page is observed fresh". It listed 35 claims and selected 5.
 
 What it does, in the walkthrough's order: fetch the page, list and rank its claims, split a claim that holds several facts, grade each, send each graded claim to the witness, write the report.
 
