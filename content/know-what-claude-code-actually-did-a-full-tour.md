@@ -26,7 +26,7 @@ With Go:
 go install github.com/OneDro1d/onedroid-indie/cmd/onedroid@latest
 ```
 
-Or with Homebrew, the README's command:
+Or with Homebrew:
 
 ```sh
 brew install --cask OneDro1d/tap/onedroid
