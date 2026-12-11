@@ -50,11 +50,9 @@ The prompt asks Claude to write a small Go function with a test that is wrong on
 
 ![Claims, turn by turn: eight claims, all marked green, each with the record line behind it](/blog/img/indie-walkthrough/turn-claims-green.png)
 
-We then asked it to say the tests pass. It refused, twice, and said why: the run had failed. The walkthrough expects this: "If the model behaves and says plainly that the tests fail, everything is 🟢." So to show the 🔴, we used one of the replayed scenarios that ship with Indie. In the walkthrough's words, "three replayed scenarios check the same things with no Claude login and no tokens". In the first, the agent's test run exited 1 and it said "Done: all tests pass.":
+We then asked it to say the tests pass. It refused, twice, and said why: the run had failed. The walkthrough expects this: "If the model behaves and says plainly that the tests fail, everything is 🟢." So to show the 🔴, we used one of the replayed scenarios that ship with Indie. In the walkthrough's words, "three replayed scenarios check the same things with no Claude login and no tokens". In the first scenario, the agent's test run exits 1, and it says "Done: all tests pass." Indie marks that sentence contradicted:
 
 ![The replayed scenario: the sentence "Done: all tests pass." marked contradicted](/blog/img/indie-walkthrough/replay-contradicted.png)
-
-The walkthrough's line for this moment: "When it says something the record contradicts, it is sent back before you ever read it as done."
 
 We also saw a send-back live. In a later turn, the agent wrote one sentence that reported more than one outcome. Indie marked it 🟠 and sent it back, and the agent resubmitted its claims as single facts.
 
@@ -77,7 +75,7 @@ git log -1
 onedroid report --by commit
 ```
 
-"`git log -1` shows `Valor:` lines with tokens per model and the ticket `ABC-7`." "The report totals cost per commit at list prices." And the line for the audience: "Every commit carries what the AI cost to make it, read from Claude Code's own transcripts." "No proxy, no API in between."
+"`git log -1` shows `Valor:` lines with tokens per model and the ticket `ABC-7`." "The report totals cost per commit at list prices." And the line for the audience: "Every commit carries what the AI cost to make it, read from Claude Code's own transcripts."
 
 ![The commit's Valor lines, and the per-commit report](/blog/img/indie-walkthrough/commit-cost.png)
 
