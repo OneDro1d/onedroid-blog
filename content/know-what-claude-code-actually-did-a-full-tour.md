@@ -16,11 +16,11 @@ When a coding agent works on its own for an hour, its last message is a claim. C
 
 ## What OneDroid Indie is
 
-From the README: "OneDroid Indie is the free, open-source (Apache-2.0) edition of OneDroid", and it "records every Claude Code session on your machine in a signed, append-only record".
+From the README: OneDroid Indie "records every Claude Code session on your machine in a signed, append-only record". Its licence: [LICENSE](https://github.com/OneDro1d/onedroid-indie/blob/main/LICENSE).
 
 ## 1. Install it
 
-The README gives two ways. "With Go 1.24 or newer":
+With Go:
 
 ```sh
 go install github.com/OneDro1d/onedroid-indie/cmd/onedroid@latest
