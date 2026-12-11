@@ -54,7 +54,7 @@ onedroid audit <page> --max 5 --max-credits 150 --public --run <name> --print
 
 `--max-credits` is "A ceiling: if the estimate is over it, nothing is sent." The command prints what the check can cost before it starts.
 
-RUN-RESULT: the page we audited, the cost line it printed, the claims it listed and selected, the time it took.
+We ran it on 11 December 2026 on OneDroid Indie's own README, pinned at release v0.6.27, with two questions: "How do I install it?" and "What license is it under?". Before anything was sent, it printed: "Total: at least 65 credits, 70 if the page is observed fresh". It listed 35 claims and checked the 5 it ranked first. The run took about seven minutes.
 
 What it does, in the walkthrough's order: fetch the page, list and rank its claims, split a claim that holds several facts, grade each, send each graded claim to the witness, write the report.
 
@@ -66,7 +66,9 @@ onedroid audit report argus-claims-runs/<name>
 
 Each claim comes back `EVIDENCED`, `CONTRADICTED` or `NO EVIDENCE PUBLISHED`. From the walkthrough's table, for the publisher: `NO EVIDENCE PUBLISHED` means "Nothing a reader can open backs it. Not a finding that it is false", and what they can do is "Publish the evidence (a policy, a price table, a test report)".
 
-RUN-RESULT: the verdicts, the credits spent, and the record links.
+In our run, all 5 claims came back `EVIDENCED`, one of them only in part. The report adds up 102 credits: 5 for quote checks, 72 for judged claims and 25 for page observations. Every record is public, for example [the Go version](https://onedroid.ai/evidence/r/09150eca4092342b0b1fb55bfb96701dd4d7595d50fbaba73bcec2cd758de6eb) and [the release checksums](https://onedroid.ai/evidence/r/4dc03433b576071ea006331e5c55e5215a09a848098d72a95c9d1efad8bb847d), both judged `SUPPORTED`.
+
+The partial one is the most useful. The README calls OneDroid Indie "the free, open-source (Apache-2.0) edition of OneDroid". The witness judged both parts of that sentence `CANNOT_WITNESS` ([part 1](https://onedroid.ai/evidence/r/21b624725e1ece1600a3681454e6d0de8fa2010042f83a7b946cc056876862b1), [part 2](https://onedroid.ai/evidence/r/10a3e7bbad6781d7b0321513bc1e4bddff5671d42244dec37c10ea3aa98b43bf)), and the report shows it. That is what an audit is for: our own page has a sentence its evidence does not fully show.
 
 ## 5. Check a record yourself
 
@@ -80,7 +82,14 @@ python3 onedroid-witness/claim_witness/verify.py --bundle bundle
 
 Downloading the files needs a network connection. The check itself runs on your own computer. To also read the seal's anchor on Base, a public chain, add `--rpc base=https://mainnet.base.org`: that extra step needs a network connection.
 
-RUN-RESULT: our run's output, `RESULT: PASS`.
+On the record from step 1, our run on 11 December 2026 printed, among its lines:
+
+```
+PASS signature: by witness:onedroid:20261204-1
+PASS record-id: f75b8a2258bc4af10ad5b5115a8532c454be1a2ef8e3a8719bd107356a7c3967
+PASS seal-chain: base tx 0xb36532ca75ff34355a628ca0c330eee97d87589a530915baa0e4f15a6e3e81c5 in block 68987063, ...
+RESULT: PASS
+```
 
 ## What a record does not prove
 
