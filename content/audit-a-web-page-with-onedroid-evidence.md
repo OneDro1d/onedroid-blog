@@ -1,10 +1,9 @@
 ---
 title: "Audit a public page with OneDroid Evidence: claims listed, the top ones checked, each answer signed"
 description: A privacy policy, a pricing page or a report makes claims that readers act on. A step-by-step walkthrough of onedroid audit, from no account to signed records anyone can verify on their own computer, with the estimate printed before anything is sent.
-date: 2026-12-11
+date: 2026-12-12
 author: OneDroid
 tags: verification, onedroid evidence, how-to, ai agents, compliance
-draft: true
 ---
 
 ## Why a page's claims deserve a check
