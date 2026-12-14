@@ -1,6 +1,6 @@
 ---
-title: "We held our own API docs to their word: 12 claims, 7 signed, and the refusals that taught us most"
-description: We treated our own API guide like a supplier's contract. Find the claims, test them against the live API, have each one judged on the test results and kept as a signed record. The witness refused to sign what it could not see, and each refusal we traced pointed at a fix.
+title: "We held our own API docs to their word: 12 claims, 7 supported, and the refusals that taught us most"
+description: We treated our own API guide like a supplier's contract. Find the claims, test them against the live API, have each one judged on the test results and kept as a signed record. The witness refused to back what it could not see, and each refusal we traced pointed at a fix.
 date: 2026-12-15
 author: OneDroid
 tags: verification, onedroid evidence, onedroid argus, case study, sla
@@ -25,7 +25,7 @@ We took our own document, the witness API guide, and treated it like a contract.
 
 **Second run (11 December): 10 of 10 passed**, with the responses in the report. The download check now runs on a smaller record, where it can read the whole file and confirm it is a tar archive. On the large record, it checks only that the download answers.
 
-**Second judging: the witness still would not sign 9 of 10.** Reading its records showed three reasons, and two were ours:
+**Second judging: the witness still would not support 9 of 10.** Reading its records showed three reasons, and two were ours:
 
 - Some claims leaned on the sentence before them. "The price endpoint lists it": lists what? No judge can settle that.
 - The test report said what each check saw, but not what it asked for. "This answered 200" is not evidence about the price endpoint unless the report says the request went to the price endpoint.
@@ -37,19 +37,19 @@ It also caught our guide promising more than the price list shows. The guide sai
 
 **Third run (11 December, evening): 10 of 10 passed**, with each request in the report.
 
-**Third judging: 5 of 7 signed.** Four claims were judged by a model and supported. One exact value (the price list's rank 1 model and its fields) was checked by rule, with no model, for 1 credit, and supported. One claim (one credit is US$0.001) came back "cannot witness". One (the seal line states what sealing costs) came back "partly supported", which counts as not supported. 163 credits.
+**Third judging: 5 of 7 supported.** Four claims were judged by a model and supported. One exact value (the price list's rank 1 model and its fields) was checked by rule, with no model, for 1 credit, and supported. One claim (one credit is US$0.001) came back "cannot witness". One (the seal line states what sealing costs) came back "partly supported", which counts as not supported. 163 credits.
 
 **Fourth run (12 December): 10 of 10 passed.** Three claims name a specific record, and the fourth run's report shows each record address in full.
 
-**Fourth judging: 2 of 5 signed**, 60 credits.
+**Fourth judging: 2 of 5 supported**, 60 credits.
 
 - Supported: public search returns only public records, and the record download is a tar archive.
 - "Cannot witness", as expected: "a public record does not show its disclosure". The check looks for what is there, not for what is missing. And "while the seal charge is off, a seal costs 0": the price list states a rule, not whether the charge is on.
 - "Cannot witness", and the evidence was there: "the public record page answers 200 with an HTML page". The report carries status 200 and a body that starts with the HTML doctype. The model missed it in a long, escaped JSON report, as in the second judging. A rule-based check would settle it; the next round will use one.
 
-**The final count: 7 of 12 signed as supported.** The third and fourth judgings together covered all 12 statements in their final form (some statements cover several of the 24 claims). 4 came back "cannot witness" and 1 "partly supported". Three of the five refusals point at the claim: one is about something absent, one about a state the API does not show, one says more than the price list states. One is the model missing evidence that was present. The fifth (one credit is US$0.001) we have not traced yet. About 431 of the pilot's 1,000 credits were spent.
+**The final count: 7 of 12 supported.** The third and fourth judgings together covered all 12 statements in their final form (some statements cover several of the 24 claims). 4 came back "cannot witness" and 1 "partly supported". Three of the five refusals point at the claim: one is about something absent, one about a state the API does not show, one says more than the price list states. One is the model missing evidence that was present. The fifth (one credit is US$0.001) we have not traced yet. About 431 of the pilot's 1,000 credits were spent.
 
-The point for a buyer: the witness refused to sign anything it could not see. Each refusal we traced pointed at a gap in the claim, the evidence or the judge, and each of those gaps had a fix.
+The point for a buyer: the witness refused to back anything it could not see. Each refusal we traced pointed at a gap in the claim, the evidence or the judge, and each of those gaps had a fix.
 
 ## The 12 records
 
@@ -76,7 +76,7 @@ Every verdict is a signed record, and all 12 are public. Each was first kept pri
 - Two promises in the guide were not covered by any check: "exactly 12 methods" (the check looks for 8 names; nothing counts them) and "a public record does not show its disclosure" (nothing checks for the absence). We read both directly from the live API. Both hold. The next version of the checks will test them.
 - These runs were not sealed. A sealed run commits to its checks in advance and anchors the result.
 - The paid paths (charges, refusals, refunds) were not tested in this round.
-- A "supported" verdict is a model's judgment on the evidence it was shown, signed and kept. It is not a proof that the claim is true.
+- A "supported" verdict from a model is that model's judgment on the evidence it was shown, signed and kept. It is not a proof that the claim is true. The one claim checked by rule shows only that the exact text is in the report.
 
 ## Why it matters
 
