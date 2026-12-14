@@ -64,11 +64,13 @@ Every verdict is a signed record, and all 12 are public. Each was first kept pri
 | The price list's rank 1 model and its fields (checked by rule, no model) | Supported | [open](https://onedroid.ai/evidence/r/c8f2a5112ddf32dfbfaf42f09fc4180d37d215d17fcdf9ba915051a933071aca) |
 | Public search with no key returns only public records | Supported | [open](https://onedroid.ai/evidence/r/14d246591dc4cb51b1b2bf22506c3bb82fea66168d5bccd14dc86de7640c81c4) |
 | A record download is a tar archive | Supported | [open](https://onedroid.ai/evidence/r/e1b6c78ed04bf29144a89fe8f0af96a498529c4acbf3c8849f586d6b7e13ed2b) |
-| One credit is US$0.001 | Cannot witness | LINK PENDING |
-| The price list's seal line states what sealing costs | Partly supported (not supported) | LINK PENDING |
-| While the seal charge is off, a seal costs 0 | Cannot witness | LINK PENDING |
-| A public record answers without its disclosure | Cannot witness | LINK PENDING |
-| The public record page answers 200 with an HTML page | Cannot witness | LINK PENDING |
+| One credit is US$0.001 | Cannot witness | [open](https://onedroid.ai/evidence/r/260ce164191e7a7c0b6b6629e1aed9b2baab6e2425badb3177de9e213eecc6d6) |
+| The price list's seal line states what sealing costs | Partly supported (not supported) | [open](https://onedroid.ai/evidence/r/c182c1ff954b9616da7b8bad827cea43cc9ef3ec2c4781b9005d6c639d45510b) |
+| While the seal charge is off, a seal costs 0 | Cannot witness | [open](https://onedroid.ai/evidence/r/dba6ee7d05ba205d7428d20eb37968565bf2517d907031ae3c7e4ee759bb2ed4) |
+| A public record answers without its disclosure | Cannot witness | [open](https://onedroid.ai/evidence/r/a8341c6ff104e01b449e7d5fe67d63c304d4ac8c0c5b60114044b401714cf94e) |
+| The public record page answers 200 with an HTML page | Cannot witness | [open](https://onedroid.ai/evidence/r/f63ae8116ef841834ff38f4051d605dae9b483f04788b3d3875b3153d5120360) |
+
+A "cannot witness" record's page reads "Not supported": the evidence did not say it either way.
 
 ## What this does and does not show
 
