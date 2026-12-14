@@ -1,7 +1,7 @@
 ---
 title: "We held our own API docs to their word: 12 claims, 7 supported, and the refusals that taught us most"
 description: We treated our own API guide like a supplier's contract. Find the claims, test them against the live API, have each one judged on the test results and kept as a signed record. The witness refused to back what it could not see, and each refusal we traced pointed at a fix.
-date: 2026-12-15
+date: 2026-12-17
 author: OneDroid
 tags: verification, onedroid evidence, onedroid argus, case study, sla
 draft: true
