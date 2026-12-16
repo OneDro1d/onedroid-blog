@@ -228,6 +228,7 @@ function shell({ title, description, canonical, type, extraHead = '', content })
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<link rel="icon" type="image/svg+xml" href="${SITE_ORIGIN}/favicon.svg">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" type="application/atom+xml" title="OneDroid Blog" href="${BASE}/feed.xml">
 <meta property="og:title" content="${esc(title)}">
