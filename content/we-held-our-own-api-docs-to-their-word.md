@@ -4,7 +4,7 @@ description: We treated our own API guide like a supplier's contract. Find the c
 date: 2026-12-17
 author: OneDroid
 tags: verification, onedroid evidence, onedroid argus, case study, sla
-draft: true
+draft: false
 ---
 
 Docs make promises: this endpoint returns that, this costs so much, this record hides that. Usually nobody checks them against the live system until a customer trips over a difference.
@@ -83,3 +83,5 @@ A "cannot witness" record's page reads "Not supported": the evidence did not say
 ## Why it matters
 
 The same three steps work for any promise that has evidence behind it: a supplier's SLA, a contract's delivery terms, a report's figures. Find the claims, test or gather the evidence, and keep a signed record of what the evidence showed and when. The work being checked can come from people or from AI agents.
+
+Why this matters for our agents: we build every OneDroid agent so that a checker that is not the writer tests the work against evidence before anyone calls it done. This case study is that check, run on our own documents.
