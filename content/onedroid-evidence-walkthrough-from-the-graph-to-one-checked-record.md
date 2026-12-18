@@ -3,7 +3,7 @@ title: "OneDroid Evidence in one minute: from the public records graph to one ch
 description: A short narrated walkthrough of onedroid.ai/evidence. The graph of public witness records, the page for one site, one record, and checking that record on your own computer. Every product sentence links its own witness record.
 date: 2026-12-18
 author: OneDroid
-draft: true
+draft: false
 tags: onedroid evidence, claim witness, walkthrough, video
 ---
 
@@ -46,3 +46,5 @@ What a SUPPORTED means, and what it does not: "A witness SUPPORTED says that you
 ## Try it
 
 Open [onedroid.ai/evidence](https://onedroid.ai/evidence), pick a site from the list, open one of its records, and check it yourself. The step-by-step guide to a full page audit is in the docs: [docs.onedroid.ai/claim-witness-walkthrough](https://docs.onedroid.ai/claim-witness-walkthrough).
+
+Why this matters for our agents: we build every OneDroid agent so that a checker that is not the writer tests the work against evidence before anyone calls it done.
