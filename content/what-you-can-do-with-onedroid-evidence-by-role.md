@@ -70,13 +70,14 @@ The docs list the writing rules that follow from what the audit does, such as ba
 ```bash
 curl -fsSLo bundle.tar https://evidence.onedroid.ai/api/witness/records/<record_id>/bundle
 git clone https://github.com/OneDro1d/onedroid-witness
-git -C onedroid-witness checkout 0da45d5a3fd83710925a42eabfcbec0cbe4ad6bd
+git -C onedroid-witness checkout 86559bbc7c04a2c0d1cb7352d60d5e7f112d8955
 mkdir bundle
 tar -xf bundle.tar -C bundle
-python3 onedroid-witness/claim_witness/verify.py --bundle bundle
+python3 onedroid-witness/claim_witness/verify.py --bundle bundle \
+  --trust onedroid-witness/trust/witness-onedroid-key-list-seq4.json
 ```
 
-Every line is `PASS`, `FAIL` or `SKIP` with its name, and the last line is `RESULT: PASS` or `RESULT: FAIL`. The [verify page](https://onedroid.ai/evidence/verify) gives the same steps.
+Each check prints `PASS`, `FAIL` or `SKIP` with its name, and the last line is `RESULT: PASS` or `RESULT: FAIL`. `--trust` pins the witness's key list to the copy published on GitHub. Without it, the verifier uses the list inside the bundle, which a forged bundle could replace with its own, so a pass then ends with `RESULT: PASS (key list not pinned)`. The [verify page](https://onedroid.ai/evidence/verify) explains each step.
 
 Without the evidence bytes the verifier cannot re-run the method (`SKIP method-rerun`), but it still checks the signature, the ids and the seal ([Check it yourself](https://docs.onedroid.ai/claim-witness-use-cases#anyone-with-a-witness-record-check-it-yourself-offline)).
 
