@@ -236,7 +236,11 @@ function shell({ title, description, canonical, type, extraHead = '', content })
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="OneDroid Blog">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${SITE_ORIGIN}/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The OneDroid wordmark">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:url" content="${canonical}">
