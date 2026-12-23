@@ -294,3 +294,13 @@ test('vercel.json sets content types for md, feed, llms.txt and the security hea
   const keys = v.headers[0].headers.map((h) => h.key);
   for (const k of ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Strict-Transport-Security']) assert.ok(keys.includes(k), k);
 });
+
+test('every page names a preview image, so a shared link is not a bare line of text', () => {
+  const fx = full();
+  run(fx);
+  for (const f of ['blog/index.html', 'blog/older-post.html', 'blog/merged-is-not-deployed.html']) {
+    const html = read(fx, f);
+    assert.match(html, /<meta property="og:image" content="https:\/\/onedroid\.ai\/assets\/og-card\.png">/, f);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, f);
+  }
+});
