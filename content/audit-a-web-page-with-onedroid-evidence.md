@@ -72,12 +72,16 @@ curl -fsSLo bundle.tar https://evidence.onedroid.ai/api/witness/records/<record 
 mkdir bundle
 tar -xf bundle.tar -C bundle
 git clone https://github.com/OneDro1d/onedroid-witness
-python3 onedroid-witness/claim_witness/verify.py --bundle bundle
+git -C onedroid-witness checkout 86559bbc7c04a2c0d1cb7352d60d5e7f112d8955
+python3 onedroid-witness/claim_witness/verify.py --bundle bundle \
+  --trust onedroid-witness/trust/witness-onedroid-key-list-seq4.json
 ```
+
+`--trust` pins the witness's key list to the copy published on GitHub. Without it, the verifier uses the list inside the bundle, which a forged bundle could replace with its own, so a pass then ends with `RESULT: PASS (key list not pinned)`.
 
 And: "To also read the anchor transaction on Base, the public chain, add a public Base node's address. This reads the chain, so it needs a network connection": `--rpc base=https://mainnet.base.org`.
 
-On the record from step 1, our run on 11 December 2026, with `--rpc`, printed among its lines:
+On the record from step 1, our run on 23 December 2026, with `--rpc`, printed among its lines:
 
 ```
 PASS signature: by witness:onedroid:20261204-1

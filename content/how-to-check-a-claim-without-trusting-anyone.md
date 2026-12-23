@@ -25,14 +25,16 @@ You do not have to take the site's word for a record. Download its bundle and ru
 ```sh
 curl -o bundle.tar https://evidence.onedroid.ai/api/witness/records/RECORD_ID/bundle
 git clone https://github.com/OneDro1d/onedroid-witness
+git -C onedroid-witness checkout 86559bbc7c04a2c0d1cb7352d60d5e7f112d8955
 mkdir bundle
 tar -xf bundle.tar -C bundle
-python3 onedroid-witness/claim_witness/verify.py --bundle bundle
+python3 onedroid-witness/claim_witness/verify.py --bundle bundle \
+  --trust onedroid-witness/trust/witness-onedroid-key-list-seq4.json
 ```
 
-It checks the key list. Each check prints PASS, FAIL or SKIP, and the last line says `RESULT: PASS` or `RESULT: FAIL`.
+Each check prints PASS, FAIL or SKIP, and the last line says `RESULT: PASS` or `RESULT: FAIL`. `--trust` pins the witness's key list to the copy published on GitHub. Without it, the verifier uses the list inside the bundle, which a forged bundle could replace with its own, so a pass then ends with `RESULT: PASS (key list not pinned)`.
 
-[The verifying steps](https://onedroid.ai/evidence/verify) say: "To check the anchor transaction on the public chain as well, add --rpc for the chain the seal's anchor names: production anchors on Base mainnet, so --rpc base=https://mainnet.base.org". On the record above, our run on 9 December printed, among its lines:
+[The verifying steps](https://onedroid.ai/evidence/verify) say: "To check the anchor transaction on the public chain as well, add --rpc for the chain the seal's anchor names: production anchors on Base mainnet, so --rpc base=https://mainnet.base.org". On the record above, our run on 23 December printed, among its lines:
 
 ```
 PASS seal-chain: base-sepolia tx 0xa463bcfa… in block 67057812 … the sender is a listed sealer
