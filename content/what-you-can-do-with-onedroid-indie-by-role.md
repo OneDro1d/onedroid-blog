@@ -25,7 +25,7 @@ onedroid doctor
 
 "[At the end of every turn that changed something, Indie checks each claim the agent makes against the session record.](https://onedroid.ai/evidence/r/7469a211a46dbcb6ba42819639c7d50cae8e760b4a0ec0570eba26e3e2af50eb)" Each claim gets a mark: 🟢 proven, 🔴 disproven, 🟠 unproven, ⚪ not checkable.
 
-"[A claim the record contradicts, or does not back, goes back to the agent automatically, to fix.](https://onedroid.ai/evidence/r/8bdf134cfad7959e55bcefb144f5e3682b2cda147a5b68a9a535e9c0445c3d02)" "[This happens at most twice per prompt. You do nothing.](https://onedroid.ai/evidence/r/ba3c22deead06581627553a01493a0a83215479bea0c620019bb66427d500184)"
+"[A claim the record contradicts goes back to the agent automatically, to fix.](https://onedroid.ai/evidence/r/784a481cd5af45842aa62a60228f1ad526696d375c7ca7c605a91dcfba36341e)" "[This happens at most twice per prompt. You do nothing.](https://onedroid.ai/evidence/r/ba3c22deead06581627553a01493a0a83215479bea0c620019bb66427d500184)"
 
 To see one turn in full, `onedroid verdict` prints what the agent said, what it did, and what the check cannot see. The limits are on the docs page: the verdict judges only sentences it can check, such as tests pass, a command ran, committed or pushed ([Limits](https://docs.onedroid.ai/indie-use-cases#developer-catch-the-agent-saying-done-when-it-is-not)).
 
