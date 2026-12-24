@@ -304,3 +304,19 @@ test('every page names a preview image, so a shared link is not a bare line of t
     assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, f);
   }
 });
+
+test('every page leads to OneDroid Exec in its header and footer and describes OneDroid as the site does', () => {
+  const fx = full();
+  assert.equal(run(fx).status, 0);
+  const pages = list(fx.out).filter((f) => f.endsWith('.html'));
+  assert.equal(pages.length, 3);
+  for (const f of pages) {
+    const h = read(fx, f);
+    const part = (tag) => h.slice(h.indexOf(`<${tag}>`), h.indexOf(`</${tag}>`));
+    for (const tag of ['header', 'footer']) {
+      assert.ok(part(tag).includes(`<a href="${ORIGIN}/exec">OneDroid Exec</a>`), `${f}: no Exec link in the ${tag}`);
+    }
+    assert.ok(part('footer').includes('AI agents you can check and hold to account'), f);
+  }
+  for (const f of [...pages, 'blog/llms.txt']) assert.ok(!read(fx, f).includes('AI agent infrastructure'), f);
+});
