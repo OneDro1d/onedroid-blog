@@ -34,6 +34,7 @@ const BASE = BASE_PATH.replace(/\/+$/, ''); // '/blog'
 const BASE_DIR = BASE.replace(/^\/+/, ''); // 'blog' (directory under dist)
 const ABS = SITE_ORIGIN + BASE; // 'https://onedroid.ai/blog'
 const DOCS = 'https://docs.onedroid.ai';
+const EXEC = `${SITE_ORIGIN}/exec`;
 const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const IMG_EXT = /\.(png|jpe?g|gif|webp)$/i;
 
@@ -189,7 +190,7 @@ header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:24px}
 .brand{font-weight:600;letter-spacing:.02em;text-decoration:none}
 .brand span{color:var(--muted);font-weight:400}
-header nav.top{display:flex;gap:20px;font-size:14px}
+header nav.top{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px;font-size:14px}
 header nav.top a{text-decoration:none;color:var(--muted)}
 header nav.top a:hover{color:var(--fg)}
 main{padding:36px 0 96px;min-width:0}
@@ -247,11 +248,11 @@ function shell({ title, description, canonical, type, extraHead = '', content })
 ${extraHead}<style>${CSS}</style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="${BASE}">ONEDROID <span>Blog</span></a><nav class="top"><a href="https://onedroid.ai">onedroid.ai</a><a href="${DOCS}">Docs</a><a href="${BASE}/feed.xml">Feed</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="${BASE}">ONEDROID <span>Blog</span></a><nav class="top"><a href="https://onedroid.ai">onedroid.ai</a><a href="${EXEC}">OneDroid Exec</a><a href="${DOCS}">Docs</a><a href="${BASE}/feed.xml">Feed</a></nav></div></header>
 <main class="wrap">
 ${content}
 </main>
-<footer><div class="wrap"><p>This blog is markdown in a repository and a static build: one copy of every post, also served as markdown at <code>.md</code> to any agent. Index for machines: <a href="${BASE}/llms.txt">llms.txt</a>.</p><p><a href="https://onedroid.ai">onedroid.ai</a> · <a href="${DOCS}">docs.onedroid.ai</a> · <a href="${BASE}/feed.xml">Atom feed</a></p><p>OneDroid (onedroid.ai) is AI agent infrastructure by Providentia Worldwide. Unrelated to Android or the OneDroid Android projects.</p></div></footer>
+<footer><div class="wrap"><p>This blog is markdown in a repository and a static build: one copy of every post, also served as markdown at <code>.md</code> to any agent. Index for machines: <a href="${BASE}/llms.txt">llms.txt</a>.</p><p><a href="https://onedroid.ai">onedroid.ai</a> · <a href="${EXEC}">OneDroid Exec</a> · <a href="${DOCS}">docs.onedroid.ai</a> · <a href="${BASE}/feed.xml">Atom feed</a></p><p>OneDroid (onedroid.ai) makes AI agents you can check and hold to account. By Providentia Worldwide. Unrelated to Android or the OneDroid Android projects.</p></div></footer>
 </body>
 </html>
 `;
@@ -310,11 +311,11 @@ function indexPage() {
     : `<p>No posts yet.</p>`;
   return shell({
     title: 'OneDroid Blog',
-    description: 'Posts from the OneDroid team about AI agent infrastructure.',
+    description: 'Posts from the OneDroid team about AI agents you can check and hold to account.',
     canonical: ABS,
     type: 'website',
     extraHead: `<link rel="alternate" type="text/markdown" href="${BASE}/index.md">\n`,
-    content: `<h1>OneDroid Blog</h1>\n<p class="lede">Posts from the OneDroid team about AI agent infrastructure.</p>\n${list}`,
+    content: `<h1>OneDroid Blog</h1>\n<p class="lede">Posts from the OneDroid team about AI agents you can check and hold to account.</p>\n${list}`,
   });
 }
 
@@ -376,7 +377,7 @@ put(
 
 put(
   'llms.txt',
-  `# OneDroid Blog\n\n> Posts from the OneDroid team about AI agent infrastructure.\n\n` +
+  `# OneDroid Blog\n\n> Posts from the OneDroid team about AI agents you can check and hold to account.\n\n` +
     `Every post is markdown in a repository and is served as markdown at its .md URL below, and to\n` +
     `AI-agent user-agents at the canonical URL. Newest first.\n\n## Posts\n\n` +
     (posts.length
