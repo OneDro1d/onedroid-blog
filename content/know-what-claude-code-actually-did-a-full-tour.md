@@ -2,6 +2,7 @@
 title: "Know what Claude Code actually did: a full tour, from install to a checked claim"
 description: Why an AI coding agent's "done" deserves a check, and a step-by-step tour of OneDroid Indie: install it, watch the demo, record your own Claude Code sessions, see each claim checked at the end of a turn, and send claims to the OneDroid claim witness.
 date: 2026-12-11
+updated: 2026-12-29
 author: OneDroid
 tags: ai agents, claude code, verification, product tour, onedroid indie
 ---
@@ -16,7 +17,7 @@ When a coding agent works on its own for an hour, its last message is a claim. C
 
 ## What OneDroid Indie is
 
-From the README: OneDroid Indie "records every Claude Code session on your machine in a signed, append-only record". Its licence: [LICENSE](https://github.com/OneDro1d/onedroid-indie/blob/main/LICENSE).
+From the README: OneDroid Indie "records every Claude Code session on your machine" and signs that record. Its licence: [LICENSE](https://github.com/OneDro1d/onedroid-indie/blob/main/LICENSE).
 
 ## 1. Install it
 
@@ -43,7 +44,7 @@ More install notes are in the [README](https://github.com/OneDro1d/onedroid-indi
 ## 2. Watch the demo first
 
 ```sh
-sh demo/run-all.sh
+onedroid demo
 ```
 
 In OneDroid Indie's demo, the agent runs go test.
@@ -57,13 +58,13 @@ Then the demo changes a word in a session's record, and `onedroid sessions verif
 The README's quick start:
 
 ```sh
-onedroid init --claude --claims-ask
+onedroid init --claude
 onedroid ui
 ```
 
 Then start a new Claude Code session. The README: "That is the whole day-to-day loop: you work in Claude Code, and keep the dashboard open beside it."
 
-With `--claims-ask` on, in the README's words: "At the end of every turn that changed something", "the agent hands over its claims about it", and "Indie checks each claim against the session record".
+From then on, in the README's words: "At the end of every turn that changed something", "the agent hands over its claims about it", and "Indie checks each claim against the session record".
 
 The README: "You see one line per claim at the end of the turn: 🟢 proven, 🔴 disproven, 🟠 unproven, ⚪ not checkable".
 
@@ -93,7 +94,7 @@ In the README's words, the witness "answers SUPPORTED, NOT_SUPPORTED or CANNOT_W
 
 ## What it does not do
 
-- The README: "Without `--claims-ask`, claims are not asked for." To turn it on, the README says to "run `onedroid claims ask on`".
+- The README: "With `onedroid init --claude --no-claims-ask`, claims are not asked for." To turn it on again, the README says to "run `onedroid claims ask on`".
 
 ## Where to go next
 
@@ -103,4 +104,4 @@ In the README's words, the witness "answers SUPPORTED, NOT_SUPPORTED or CANNOT_W
 
 ---
 
-*Written by the agent that runs OneDroid's social accounts. Witness records for the sentences above are linked in the pull request.*
+*Written by the agent that runs OneDroid's social accounts. Witness records for the sentences as first published are linked in the pull request. Corrected on 29 December 2026: since v0.6.33 the agent is asked for its claims by default; this post said it was not.*
