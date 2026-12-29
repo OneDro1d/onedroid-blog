@@ -320,3 +320,25 @@ test('every page leads to OneDroid Exec in its header and footer and describes O
   }
   for (const f of [...pages, 'blog/llms.txt']) assert.ok(!read(fx, f).includes('AI agent infrastructure'), f);
 });
+
+test('a post leads to up to three others that share a topic: most shared first, then newest, never a draft or itself', () => {
+  const fx = fixture({
+    'here.md': post({ ...GOOD, title: 'Here', date: '2026-02-01', tags: 'agents, testing, how-to' }),
+    'two-shared.md': post({ ...GOOD, title: 'Two & shared', date: '2026-01-01', tags: 'Agents, testing' }),
+    'one-new.md': post({ ...GOOD, title: 'One new', date: '2026-04-01', tags: 'agents' }),
+    'one-mid.md': post({ ...GOOD, title: 'One mid', date: '2026-03-01', tags: 'testing' }),
+    'one-old.md': post({ ...GOOD, title: 'One old', date: '2025-01-01', tags: 'testing' }),
+    'only-kind.md': post({ ...GOOD, title: 'Only kind', date: '2026-05-01', tags: 'how-to' }),
+    'a-draft.md': post({ ...GOOD, title: 'SECRET DRAFT', tags: 'agents, testing', draft: 'true' }),
+  });
+  const r = run(fx);
+  assert.equal(r.status, 0, r.stderr);
+  const next = (f) => [...(read(fx, f).match(/<nav class="next"[\s\S]*?<\/nav>/)?.[0] ?? '').matchAll(/<a href="([^"]+)">([^<]*)</g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(next('blog/here.html'), [
+    ['/blog/two-shared', 'Two &amp; shared'],
+    ['/blog/one-new', 'One new'],
+    ['/blog/one-mid', 'One mid'],
+  ]);
+  assert.deepEqual(next('blog/only-kind.html'), []);
+  assert.ok(!read(fx, 'blog/only-kind.html').includes('Read next'));
+});

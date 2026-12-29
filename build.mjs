@@ -146,6 +146,21 @@ for (const p of posts) {
   }
 }
 
+// What to read after a post: up to three others, those that share the most tags first, then the newest. Tags that say
+// what kind of post it is, not what it is about, do not count. No list to maintain by hand.
+const KIND_TAGS = new Set(['how-to', 'list', 'video', 'walkthrough', 'product tour', 'live demo', 'case study']);
+const topics = (p) => new Set(p.tags.map((t) => t.toLowerCase()).filter((t) => !KIND_TAGS.has(t)));
+function readNext(p) {
+  const mine = topics(p);
+  return posts
+    .filter((q) => q !== p)
+    .map((q) => ({ q, shared: [...topics(q)].filter((t) => mine.has(t)).length }))
+    .filter((x) => x.shared > 0)
+    .sort((a, b) => b.shared - a.shared) // stable: posts is newest first already
+    .slice(0, 3)
+    .map((x) => x.q);
+}
+
 // ---------------------------------------------------------------- rendering
 
 const esc = (s) =>
@@ -218,6 +233,8 @@ main img{display:block;max-width:100%;height:auto;margin:1.5em 0;border:1px soli
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{padding-top:24px;padding-bottom:48px}
 footer p{margin:0 0 .7em;max-width:70ch}
+.next h2{font-size:19px}
+.next ul{margin:0;padding-left:1.2em}
 .src{margin-top:3em;padding-top:1.2em;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 `.trim();
 
@@ -282,6 +299,12 @@ function postPage(p) {
     p.tags.map((t) => `<meta property="article:tag" content="${esc(t)}">\n`).join('') +
     ld;
   const updated = p.updated !== p.date ? ` · Updated <time datetime="${p.updated}">${p.updated}</time>` : '';
+  const next = readNext(p);
+  const nextHtml = next.length
+    ? `<nav class="next" aria-labelledby="read-next">\n<h2 id="read-next">Read next</h2>\n<ul>\n${next
+        .map((q) => `<li><a href="${q.url}">${esc(q.meta.title)}</a></li>`)
+        .join('\n')}\n</ul>\n</nav>\n`
+    : '';
   const tags = p.tags.length ? ` · ${p.tags.map(esc).join(', ')}` : '';
   return shell({
     title: `${p.meta.title} — OneDroid Blog`,
@@ -295,7 +318,7 @@ function postPage(p) {
 <p class="lede">${esc(p.meta.description)}</p>
 <p class="meta"><time datetime="${p.date}">${p.date}</time> · ${esc(p.meta.author)}${updated}${tags}</p>
 ${html}
-<p class="src">Read this post <a href="${mdHref}">as markdown</a>. <a href="${BASE}">Back to the blog</a>.</p>
+${nextHtml}<p class="src">Read this post <a href="${mdHref}">as markdown</a>. <a href="${BASE}">Back to the blog</a>.</p>
 </article>`,
   });
 }
