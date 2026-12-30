@@ -29,7 +29,7 @@ From the walkthrough: "A new account starts with 1,000 credits, given once. (1 c
 `onedroid audit` "ships in OneDroid Indie". Install it:
 
 ```sh
-go install github.com/OneDro1d/onedroid-indie/cmd/onedroid@v0.6.27
+go install github.com/OneDro1d/onedroid-indie/cmd/onedroid@latest
 ```
 
 Give the command your key without showing it:

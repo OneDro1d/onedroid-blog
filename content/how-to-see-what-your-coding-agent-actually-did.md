@@ -58,7 +58,7 @@ onedroid ui
 
 The first line installs the recording hooks into Claude Code and has the agent asked for its claims at the end of every turn that changed something. From then on, OneDroid Indie marks each claim the agent hands over at a turn end as 🟢 proven, 🔴 disproven, 🟠 unproven or ⚪ not checkable, against the record. To record without asking for claims, use `onedroid init --claude --no-claims-ask`, or run `onedroid claims ask off` later.
 
-The second line opens a local dashboard: your sessions with their last turn's marks, each turn's claims, credential alerts, and token cost per day, session, repository and commit. It answers only on a loopback address.
+The second line prints a link. Open it for a local dashboard: your sessions with their last turn's marks, each turn's claims, credential alerts, and token cost per day, session, repository and commit. It answers only on a loopback address.
 
 ## 4. Read a session from the terminal
 
