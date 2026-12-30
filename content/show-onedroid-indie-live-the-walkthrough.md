@@ -17,7 +17,7 @@ This post follows the steps and shows what we saw. The commands are the walkthro
 You need Claude Code with a working login, git, and Go. The walkthrough's promise for this part: "Everything runs in a sandbox folder, so your own Claude Code setup and record are not touched."
 
 ```sh
-go install github.com/OneDro1d/onedroid-indie/cmd/onedroid@v0.6.27
+go install github.com/OneDro1d/onedroid-indie/cmd/onedroid@latest
 mkdir -p ~/indie-demo/claude ~/indie-demo/valor ~/indie-demo/repo
 export CLAUDE_CONFIG_DIR=~/indie-demo/claude VALOR_HOME=~/indie-demo/valor
 onedroid init --claude --claims-ask
@@ -38,7 +38,7 @@ echo zq9-demo-own-key-7f3a91c2d8e4b605 | onedroid keys add demo
 
 About that key: "Indie keeps a fingerprint of it, never the value."
 
-Open the dashboard with `onedroid ui`. The walkthrough's line for the audience: "This is one local page. Nothing leaves this machine." And: "It answers only on this machine."
+Run `onedroid ui` and open the link it prints: that is the dashboard. The walkthrough's line for the audience: "This is one local page. Nothing leaves this machine." And: "It answers only on this machine."
 
 ## Scene 1: the agent is caught over-claiming
 
@@ -79,7 +79,7 @@ onedroid report --by commit
 
 ![The commit's Valor lines, and the per-commit report](/blog/img/indie-walkthrough/commit-cost.png)
 
-## Scene 4: the record cannot be quietly changed
+## Scene 4: a change made without the key shows
 
 ```sh
 onedroid sessions verify <session-id>
@@ -98,3 +98,7 @@ The walkthrough's last scene connects the OneDroid claim witness. It needs a cla
 The full walkthrough, with every command and what to say at each step: [docs.onedroid.ai/indie-walkthrough](https://docs.onedroid.ai/indie-walkthrough). The same file is in the repository: [docs/WALKTHROUGH.md](https://github.com/OneDro1d/onedroid-indie/blob/main/docs/WALKTHROUGH.md).
 
 Clean up in the order the walkthrough gives: `onedroid ui stop`, then `onedroid uninstall --claude`, then remove `~/indie-demo`.
+
+---
+
+*Updated on 30 December 2026 for release v0.6.40: the install line takes the newest release (it named v0.6.27, the one we ran), the dashboard opens with the link that `onedroid ui` prints, and scene 4 has the walkthrough's new title: whoever holds the signing key could still rewrite the record.*
