@@ -300,7 +300,7 @@ const signUp = LIST
 <div class="row"><input id="signup-email" type="email" name="email" required autocomplete="email"><button type="submit">Send me the next one</button></div>
 <input type="hidden" name="embed" value="1">
 </form>
-<p class="small">Our mail service is Buttondown. What we keep and for how long: <a href="${SITE_ORIGIN}/privacy#email-list">privacy policy</a>. Prefer a feed reader? <a href="${BASE}/feed.xml">Here is the feed</a>.</p>
+<p class="small">Our mail service is Buttondown. What we keep about you: <a href="${SITE_ORIGIN}/privacy#email-list">privacy policy</a>. Prefer a feed reader? <a href="${BASE}/feed.xml">Here is the feed</a>.</p>
 </section>
 `
   : '';
