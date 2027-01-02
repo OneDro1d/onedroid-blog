@@ -342,3 +342,34 @@ test('a post leads to up to three others that share a topic: most shared first, 
   assert.deepEqual(next('blog/only-kind.html'), []);
   assert.ok(!read(fx, 'blog/only-kind.html').includes('Read next'));
 });
+
+test('no sign-up without a newsletter account; with one, every page has a plain form to the mail service and no script', () => {
+  const off = full();
+  assert.equal(run(off).status, 0);
+  const pages = ['blog/index.html', 'blog/older-post.html', 'blog/merged-is-not-deployed.html'];
+  for (const f of pages) {
+    const h = read(off, f);
+    assert.ok(!/<form|buttondown/i.test(h), `${f}: a sign-up without an account would send addresses nowhere`);
+  }
+  const on = full();
+  const r = spawnSync(process.execPath, [BUILD], {
+    env: { ...process.env, BLOG_CONTENT_DIR: on.content, BLOG_OUT_DIR: on.out, BLOG_NEWSLETTER: 'our-list' },
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 0, r.stderr);
+  for (const f of pages) {
+    const h = read(on, f);
+    assert.equal(h.split('<form').length, 2, `${f}: exactly one form`);
+    assert.ok(h.includes('<form action="https://buttondown.com/api/emails/embed-subscribe/our-list" method="post">'), f);
+    assert.match(h, /<label for="signup-email">[^<]+<\/label>/);
+    assert.match(h, /<input id="signup-email" type="email" name="email" required/);
+    assert.ok(h.includes(`href="${ORIGIN}/privacy#email-list"`), `${f}: the privacy policy is one click away`);
+    assert.ok(!/<script(?![^>]*application\/ld\+json)/.test(h), `${f}: no script`);
+  }
+  for (const f of ['blog/older-post.md', 'blog/feed.xml', 'blog/llms.txt']) assert.ok(!/signup/.test(read(on, f)), `${f}: for readers of pages only`);
+  const bad = spawnSync(process.execPath, [BUILD], {
+    env: { ...process.env, BLOG_CONTENT_DIR: on.content, BLOG_OUT_DIR: on.out, BLOG_NEWSLETTER: 'x" onclick="' },
+    encoding: 'utf8',
+  });
+  assert.equal(bad.status, 1);
+});
