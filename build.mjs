@@ -16,10 +16,12 @@
 //
 // Usage: node build.mjs          build into dist/
 //        node build.mjs --check  exit 1 if dist/ is stale or missing (CI gate)
-// Env:   BLOG_CONTENT_DIR (default content), BLOG_OUT_DIR (default dist)
+// Env:   BLOG_CONTENT_DIR (default content), BLOG_OUT_DIR (default dist), BLOG_NEWSLETTER (default NEWSLETTER below)
 
 const SITE_ORIGIN = 'https://onedroid.ai';
 const BASE_PATH = '/blog';
+// Our account name at Buttondown, the mail service behind the sign-up. Empty: no page shows a sign-up.
+const NEWSLETTER = '';
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync, statSync } from 'node:fs';
 import { join, relative, dirname, resolve, sep } from 'node:path';
@@ -29,6 +31,7 @@ const ROOT = dirname(new URL(import.meta.url).pathname);
 const CONTENT = resolve(process.env.BLOG_CONTENT_DIR || join(ROOT, 'content'));
 const DIST = resolve(process.env.BLOG_OUT_DIR || join(ROOT, 'dist'));
 const CHECK = process.argv.includes('--check');
+const LIST = process.env.BLOG_NEWSLETTER ?? NEWSLETTER;
 
 const BASE = BASE_PATH.replace(/\/+$/, ''); // '/blog'
 const BASE_DIR = BASE.replace(/^\/+/, ''); // 'blog' (directory under dist)
@@ -233,6 +236,15 @@ main img{display:block;max-width:100%;height:auto;margin:1.5em 0;border:1px soli
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer .wrap{padding-top:24px;padding-bottom:48px}
 footer p{margin:0 0 .7em;max-width:70ch}
+.signup{margin:3em 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:8px;background:var(--code)}
+.signup h2{font-size:19px;margin:0 0 .4em}
+.signup p{margin:0 0 1em}
+.signup label{display:block;font-weight:600;font-size:14.5px;margin:0 0 .4em}
+.signup .row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 1em}
+.signup input[type=email]{flex:1 1 240px;min-width:0;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--muted);border-radius:6px;padding:10px 12px}
+.signup button{font:inherit;font-weight:600;color:var(--bg);background:var(--fg);border:1px solid var(--fg);border-radius:6px;padding:10px 16px;cursor:pointer}
+.signup input:focus-visible,.signup button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.signup .small{font-size:13.5px;color:var(--muted);margin:0}
 .next h2{font-size:19px}
 .next ul{margin:0;padding-left:1.2em}
 .src{margin-top:3em;padding-top:1.2em;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
@@ -274,6 +286,24 @@ ${content}
 </html>
 `;
 }
+
+if (LIST && !/^[A-Za-z0-9_-]+$/.test(LIST)) fail(`newsletter account "${LIST}" is not a plain name`);
+
+// A plain form, no script: the browser sends the address to the mail service, which answers on its own page and then asks
+// for a confirmation by email. Nobody is on the list before that.
+const signUp = LIST
+  ? `<section class="signup" aria-labelledby="by-email">
+<h2 id="by-email">The next one by email</h2>
+<p>We write when we have measured something that is worth your time, at most twice a month. We ask you by email to confirm your address first. Every message has a link to leave the list, and we do not track what you open or click.</p>
+<form action="https://buttondown.com/api/emails/embed-subscribe/${LIST}" method="post">
+<label for="signup-email">Your email address</label>
+<div class="row"><input id="signup-email" type="email" name="email" required autocomplete="email"><button type="submit">Send me the next one</button></div>
+<input type="hidden" name="embed" value="1">
+</form>
+<p class="small">Our mail service is Buttondown. What we keep about you: <a href="${SITE_ORIGIN}/privacy#email-list">privacy policy</a>. Prefer a feed reader? <a href="${BASE}/feed.xml">Here is the feed</a>.</p>
+</section>
+`
+  : '';
 
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>\n`;
 
@@ -318,7 +348,7 @@ function postPage(p) {
 <p class="lede">${esc(p.meta.description)}</p>
 <p class="meta"><time datetime="${p.date}">${p.date}</time> · ${esc(p.meta.author)}${updated}${tags}</p>
 ${html}
-${nextHtml}<p class="src">Read this post <a href="${mdHref}">as markdown</a>. <a href="${BASE}">Back to the blog</a>.</p>
+${signUp}${nextHtml}<p class="src">Read this post <a href="${mdHref}">as markdown</a>. <a href="${BASE}">Back to the blog</a>.</p>
 </article>`,
   });
 }
@@ -338,7 +368,7 @@ function indexPage() {
     canonical: ABS,
     type: 'website',
     extraHead: `<link rel="alternate" type="text/markdown" href="${BASE}/index.md">\n`,
-    content: `<h1>OneDroid Blog</h1>\n<p class="lede">Posts from the OneDroid team about AI agents you can check and hold to account.</p>\n${list}`,
+    content: `<h1>OneDroid Blog</h1>\n<p class="lede">Posts from the OneDroid team about AI agents you can check and hold to account.</p>\n${list}${signUp ? `\n${signUp}` : ''}`,
   });
 }
 
